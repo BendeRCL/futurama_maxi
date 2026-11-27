@@ -69,32 +69,16 @@ async function inicializarBaseDatos() {
   }
 }
 
-/** Devuelve la etiqueta del entorno de ejecución actual. */
-function obtenerEntorno() {
-  return process.env.DATABASE_URL ? "Producción (Render / Cloud)" : "Desarrollo Local";
-}
-
-// Endpoint raíz con información de la API
-app.get("/", (req, res) => {
-  res.json({
-    estado: "ok",
-    servicio: "API Backend Planet Express",
-    entorno: obtenerEntorno(),
-    endpoints: [
-      "GET /api",
-      "GET /api/init-db",
-      "GET /api/personajes",
-      "GET /api/productos"
-    ]
-  });
-});
+// Servir archivos estáticos del frontend (HTML, CSS, JS, imágenes, etc.)
+const rutaFrontend = path.join(__dirname, "..");
+app.use(express.static(rutaFrontend));
 
 // Endpoint de estado de la API
 app.get("/api", (req, res) => {
   res.json({
     estado: "ok",
     mensaje: "Backend de consulta funcionando.",
-    entorno: obtenerEntorno()
+    entorno: process.env.DATABASE_URL ? "Producción (Render / Cloud)" : "Desarrollo Local"
   });
 });
 
