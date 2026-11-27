@@ -40,7 +40,7 @@ const pool = new Pool(poolConfig);
 // Función para inicializar tablas y datos iniciales en PostgreSQL si no existen
 async function inicializarBaseDatos() {
   try {
-    const rutaSql = path.join(__dirname, "..", "crear_base_datos_personajes.sql");
+    const rutaSql = path.join(__dirname, "crear_base_datos_personajes.sql");
     if (fs.existsSync(rutaSql)) {
       const check = await pool.query(`
         SELECT EXISTS (
@@ -70,15 +70,20 @@ async function inicializarBaseDatos() {
 }
 
 // Servir archivos estáticos del frontend (HTML, CSS, JS, imágenes, etc.)
-const rutaFrontend = path.join(__dirname, "..");
+const rutaFrontend = path.join(__dirname, "..", "frontend");
 app.use(express.static(rutaFrontend));
+
+/** Devuelve la etiqueta del entorno de ejecución actual. */
+function obtenerEntorno() {
+  return process.env.DATABASE_URL ? "Producción (Render / Cloud)" : "Desarrollo Local";
+}
 
 // Endpoint de estado de la API
 app.get("/api", (req, res) => {
   res.json({
     estado: "ok",
     mensaje: "Backend de consulta funcionando.",
-    entorno: process.env.DATABASE_URL ? "Producción (Render / Cloud)" : "Desarrollo Local"
+    entorno: obtenerEntorno()
   });
 });
 
