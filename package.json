@@ -1,7 +1,7 @@
 {
   "name": "futura-planet-express",
   "version": "1.0.0",
-  "description": "Sitio web Futurama Planet Express y API PostgreSQL",
+  "description": "API Backend Futurama Planet Express y PostgreSQL",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
